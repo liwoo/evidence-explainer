@@ -1,0 +1,11 @@
+{
+ "_doc": "Starter config. Replace with the real timeline (see references/04-video-json.md and examples/visa-cards/video.json).",
+ "total": 6,
+ "brand": {"handle": "yourhandle", "site": "example.com"},
+ "keywords": ["follow"],
+ "subtitles": {"bottom": 400, "fontSize": 64, "maxChars": 20},
+ "hook": {"until": 2.6, "big": "HOOK", "line": "the question your viewer **actually** has?"},
+ "scenes": [{"kind": "cta", "from": 0, "to": 6}],
+ "stamps": [], "gloss": [], "chings": [], "extraClicks": [],
+ "cta": {"chain": ["you", "app"], "big": "FOLLOW", "line": "deep dives on how money & tech actually move", "button": "[[ FOLLOW FOR THE DEEP DIVES ]]"}
+}

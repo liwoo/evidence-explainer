@@ -1,0 +1,9 @@
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+# working-dir artefacts if someone runs inside the repo
+*.wav
+*.mp4
+out/
+preview/

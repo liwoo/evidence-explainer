@@ -1,0 +1,16 @@
+{
+ "replace": {
+  "PawaPay.": "pawaPay.",
+  "kwacha": "Kwacha"
+ },
+ "insertBefore": [
+  {
+   "word": "Follow",
+   "add": [
+    "You",
+    "can"
+   ],
+   "lower": true
+  }
+ ]
+}

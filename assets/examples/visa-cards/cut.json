@@ -1,0 +1,77 @@
+{
+ "_doc": "4:15 voice note -> 70.1 s cut -> atempo 1.18 -> 59.4 s. Every edge verified with tx.sh/dips.py.",
+ "segments": [
+  [
+   [
+    7.0,
+    18.85
+   ]
+  ],
+  [
+   [
+    20.06,
+    27.98
+   ]
+  ],
+  [
+   [
+    68.25,
+    73.45
+   ]
+  ],
+  [
+   [
+    88.98,
+    108.45
+   ]
+  ],
+  [
+   [
+    113.9,
+    117.85
+   ],
+   [
+    120.66,
+    131.22
+   ]
+  ],
+  [
+   [
+    136.69,
+    140.86
+   ],
+   [
+    155.47,
+    157.84
+   ]
+  ],
+  [
+   [
+    186.8,
+    193.18
+   ],
+   [
+    194.9,
+    197.0
+   ]
+  ],
+  [
+   [
+    226.0,
+    229.32
+   ]
+  ],
+  [
+   [
+    249.0,
+    252.62
+   ]
+  ]
+ ],
+ "maxGap": 0.12,
+ "join": 0.2,
+ "lead": 0.25,
+ "tail": 0.3,
+ "tempo": 1.18,
+ "whisperPrompt": "Timon, Bridge.xyz, Stripe, stablecoin, Visa, KYC, Malawi kwacha, pawaPay, APIs, Netflix."
+}

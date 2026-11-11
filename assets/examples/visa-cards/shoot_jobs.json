@@ -1,0 +1,91 @@
+[
+ {
+  "id": "timon",
+  "url": "https://apps.apple.com/us/app/timon-money-app-for-travellers/id6477709729",
+  "targets": [
+   "Timon"
+  ],
+  "frac": 0.2,
+  "mobile": false,
+  "w": 800,
+  "h": 1000
+ },
+ {
+  "id": "stripe",
+  "url": "https://stripe.com/newsroom/news/stripe-completes-bridge-acquisition",
+  "targets": [
+   "completed its acquisition of Bridge"
+  ],
+  "js": "(() => { for (const e of document.querySelectorAll('body *')) { const cs = getComputedStyle(e); if ((cs.position==='fixed'||cs.position==='sticky') && e.getBoundingClientRect().top > innerHeight*0.5) e.style.display='none'; } })()"
+ },
+ {
+  "id": "cards",
+  "url": "https://apidocs.bridge.xyz/platform/cards/overview/overview",
+  "targets": [
+   "offer a Visa card to customers in multiple markets globally at once",
+   "Bridge APIs for customer management and KYC"
+  ],
+  "frac": 0.3,
+  "js": "(() => { for (const e of document.querySelectorAll('body *')) { const cs = getComputedStyle(e); if ((cs.position==='fixed'||cs.position==='sticky') && e.getBoundingClientRect().top > innerHeight*0.5) e.style.display='none'; } })()"
+ },
+ {
+  "id": "visa",
+  "url": "https://usa.visa.com/about-visa/newsroom/press-releases.releaseId.21371.html",
+  "targets": [
+   "stablecoin-linked Visa cards"
+  ]
+ },
+ {
+  "id": "kyc",
+  "url": "https://apidocs.bridge.xyz/platform/cards/overview/kyc",
+  "targets": [
+   "kyc_link?endorsement=cards"
+  ],
+  "js": "(() => { for (const e of document.querySelectorAll('body *')) { const cs = getComputedStyle(e); if ((cs.position==='fixed'||cs.position==='sticky') && e.getBoundingClientRect().top > innerHeight*0.5) e.style.display='none'; } })()"
+ },
+ {
+  "id": "countries",
+  "url": "https://apidocs.bridge.xyz/platform/customers/compliance/supported-countries-list",
+  "targets": [
+   "Malawi"
+  ],
+  "frac": 0.45,
+  "openDetails": false,
+  "click": "Country Risk Classification",
+  "js": "(() => { for (const e of document.querySelectorAll('body *')) { const cs = getComputedStyle(e); if ((cs.position==='fixed'||cs.position==='sticky') && e.getBoundingClientRect().top > innerHeight*0.5) e.style.display='none'; } })()"
+ },
+ {
+  "id": "forex",
+  "url": "https://mwnation.com/rbm-admits-strains-to-manage-forex/",
+  "targets": [
+   "forex"
+  ],
+  "frac": 0.3
+ },
+ {
+  "id": "pawapay",
+  "url": "https://docs.pawapay.io/v2/docs/providers",
+  "targets": [
+   "AIRTEL_MWI",
+   "TNM_MWI"
+  ],
+  "frac": 0.4,
+  "click": "Malawi",
+  "js": "(() => { for (const e of document.querySelectorAll('body *')) { const cs = getComputedStyle(e); if ((cs.position==='fixed'||cs.position==='sticky') && e.getBoundingClientRect().top > innerHeight*0.5) e.style.display='none'; } })()"
+ },
+ {
+  "id": "spend",
+  "url": "https://apidocs.bridge.xyz/get-started/guides/cards/spend",
+  "targets": [
+   "card"
+  ],
+  "frac": 0.3,
+  "js": "(() => { for (const e of document.querySelectorAll('body *')) { const cs = getComputedStyle(e); if ((cs.position==='fixed'||cs.position==='sticky') && e.getBoundingClientRect().top > innerHeight*0.5) e.style.display='none'; } })()"
+ },
+ {
+  "id": "bridgehome",
+  "url": "https://www.bridge.xyz/",
+  "targets": [],
+  "noScroll": true
+ }
+]
