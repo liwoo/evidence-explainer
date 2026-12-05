@@ -1,11 +1,81 @@
 {
- "_doc": "Starter config. Replace with the real timeline (see references/04-video-json.md and examples/visa-cards/video.json).",
- "total": 6,
- "brand": {"handle": "yourhandle", "site": "example.com"},
- "keywords": ["follow"],
- "subtitles": {"bottom": 400, "fontSize": 64, "maxChars": 20},
- "hook": {"until": 2.6, "big": "HOOK", "line": "the question your viewer **actually** has?"},
- "scenes": [{"kind": "cta", "from": 0, "to": 6}],
- "stamps": [], "gloss": [], "chings": [], "extraClicks": [],
- "cta": {"chain": ["you", "app"], "big": "FOLLOW", "line": "deep dives on how money & tech actually move", "button": "[[ FOLLOW FOR THE DEEP DIVES ]]"}
+ "_doc": "Starter config for the field-notes engine (src/FieldNotes.tsx). Replace with the real timeline: references/07-field-notes-motion.md, examples/agent-drift/video.json. Times are voice seconds. Set \"skin\": \"devmode\" to use the legacy engine (examples/visa-cards).",
+ "skin": "fieldnotes",
+ "total": 8.0,
+ "brand": {
+  "handle": "yourhandle",
+  "site": "example.com",
+  "name": "your channel"
+ },
+ "keywords": [
+  "drift"
+ ],
+ "subtitles": {
+  "bottom": 400,
+  "fontSize": 60,
+  "maxChars": 26
+ },
+ "cover": {
+  "until": 2.4,
+  "kicker": "Topic · angle",
+  "lines": [
+   "A headline with",
+   "one ^^marked^^ word."
+  ],
+  "img": "cover",
+  "caption": "source · date · image credit",
+  "question": "The viewer's question?"
+ },
+ "scenes": [
+  {
+   "kind": "steps",
+   "from": 0,
+   "to": 5.5,
+   "cfg": "plan"
+  },
+  {
+   "kind": "cta",
+   "from": 5.5,
+   "to": 8.0
+  }
+ ],
+ "stepsSets": {
+  "plan": {
+   "kicker": "The plan",
+   "title": "3 moves",
+   "gemLast": true,
+   "rows": [
+    {
+     "at": 2.6,
+     "text": "First **move**"
+    },
+    {
+     "at": 3.4,
+     "text": "Second **move**"
+    },
+    {
+     "at": 4.2,
+     "text": "The gem (held to the end)"
+    }
+   ]
+  }
+ },
+ "stamps": [],
+ "gloss": [],
+ "chings": [],
+ "buzzes": [],
+ "arch": {
+  "nodes": []
+ },
+ "code": {},
+ "cta": {
+  "kicker": "One last thing",
+  "big": "Comment ^^WORD^^",
+  "line": "and I'll send you the checklist.",
+  "chain": [
+   "move 1",
+   "move 2",
+   "gem"
+  ]
+ }
 }

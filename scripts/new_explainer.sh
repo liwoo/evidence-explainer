@@ -15,6 +15,8 @@ if [[ ! -d remotion/node_modules ]]; then
   if [[ -n $NM && -d $NM/playwright-core && -d $NM/@remotion/renderer ]]; then echo "cloning node_modules from $NM"; cp -cR $NM remotion/ 2>/dev/null || cp -R $NM remotion/
   else (cd remotion && npm i --silent); fi
 fi
+# the field-notes engine needs the motion packages; a cloned node_modules from an older project may lack them
+[[ -d remotion/node_modules/@remotion/transitions && -d remotion/node_modules/@remotion/rough-notation ]] || (cd remotion && npm i --silent)
 [[ -f remotion/src/shots.json ]] || echo '{}' > remotion/src/shots.json
 [[ -f remotion/src/logos.json ]] || echo '{}' > remotion/src/logos.json
 [[ -f remotion/src/words.json ]] || echo '[]' > remotion/src/words.json

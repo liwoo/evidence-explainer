@@ -52,7 +52,7 @@ export const CLICKS = [
   ...V.scenes.filter((s) => s.kind === 'shot' && s.from > 0.5).map((s) => s.from),
   ...V.stamps.map((s) => s.at),
   ...V.gloss.filter((g) => g.logo).map((g) => g.at),
-  ...V.extraClicks,
+  ...(V.extraClicks ?? []),
 ];
 
 // ---------- helpers ----------

@@ -1,7 +1,7 @@
 {
   "name": "evidence-explainer",
   "version": "1.0.0",
-  "description": "Evidence explainer vertical video engine (Remotion)",
+  "description": "Evidence explainer vertical video engine (Remotion): field-notes skin by default, dev-mode legacy skin",
   "scripts": {
     "typecheck": "tsc -p .",
     "studio": "remotion studio src/index.ts"
@@ -13,6 +13,10 @@
     "@remotion/google-fonts": "4.0.535",
     "@remotion/install-whisper-cpp": "4.0.535",
     "@remotion/media-utils": "4.0.535",
+    "@remotion/paths": "4.0.535",
+    "@remotion/rough-notation": "4.0.535",
+    "@remotion/shapes": "4.0.535",
+    "@remotion/transitions": "4.0.535",
     "@types/react": "^19.3.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
