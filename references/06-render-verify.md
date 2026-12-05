@@ -5,7 +5,7 @@
 cd remotion && node stills.mjs 45,165,300,...    # frame numbers at 30 fps; writes ../preview/fNNNN.png at half size, one bundle
 cd .. && python3 $SK/scripts/sheet.py stills --zones
 ```
-Pick frames at: the hook, each scene's zoomed-in moment, every gloss, every ching, a 2-line subtitle page, the CTA. Look for:
+Pick frames at: **frame 0 (the resting frame: must be a finished cover, not black, not mid-animation)**, the hook, each scene's zoomed-in moment, every gloss, every ching, a 2-line subtitle page, the CTA. Look for:
 - zoom crops the highlighted words or a key column (pawaPay's MWK column at 1.3 → use 1.0);
 - packets/badges over node titles; gloss/stamp over the subtitles;
 - text inside the red TikTok zones;
@@ -22,6 +22,7 @@ cd remotion && npx remotion render src/index.ts Explainer ../out/<slug>.mp4 --co
 - video ≈ audio duration (AAC adds ~16 ms), 1080×1920;
 - −14 LUFS integrated, peak ≤ −1 dBFS;
 - the re-transcription has every word (joins not clipped);
+- `out/frame0.png` (the first frame of the MP4, what the feed shows before play): no WARNING, and look at it; embed it in the summary;
 - `out/contact-sheet.jpg`: look at it, embed it in the summary.
 
 ## Deliver

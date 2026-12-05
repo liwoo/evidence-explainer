@@ -1,6 +1,6 @@
 ---
 name: evidence-explainer
-description: Turn a voice note or audio clip (no camera footage needed) into a ~1-minute vertical explainer for TikTok / Reels / Shorts that PROVES what the speaker says - full-screen screenshots of real websites zoomed onto the exact line (with highlighter), company logos stamped in with a camera click, a step-by-step architecture diagram a lay person can follow, plain-English cards for every jargon word, a "ka-ching" on every successful money/transaction step, a hook first and a follow CTA last, word-by-word subtitles anchored to the bottom. Use whenever someone shares an audio recording / voice memo / podcast snippet / mp3 / m4a and asks for a TikTok, short, reel, explainer, "1 minute video", "video with evidence / receipts / sources / screenshots", "show the websites", "add logos", "make it easy for a lay person", or wants to explain how a product, fintech, payment flow, app or company works behind the scenes. Also for re-cutting or restyling an explainer made this way (zooms, sounds, logos, subtitles). Not for editing filmed talks or piece-to-camera footage (this builds the picture from evidence, not from a camera).
+description: Turn a voice note or audio clip (no camera footage needed) into a ~1-minute vertical explainer for TikTok / Reels / Shorts that PROVES what the speaker says - full-screen screenshots of real websites zoomed onto the exact line (with highlighter), company logos stamped in with a camera click, a step-by-step architecture diagram a lay person can follow, plain-English cards for every jargon word, a "ka-ching" on every successful money/transaction step, a click-worthy resting frame (frame 0 is a finished cover, never black), a hook first and a follow CTA last, word-by-word subtitles anchored to the bottom. Use whenever someone shares an audio recording / voice memo / podcast snippet / mp3 / m4a and asks for a TikTok, short, reel, explainer, "1 minute video", "video with evidence / receipts / sources / screenshots", "show the websites", "add logos", "make it easy for a lay person", or wants to explain how a product, fintech, payment flow, app or company works behind the scenes. Also for re-cutting or restyling an explainer made this way (zooms, sounds, logos, subtitles). Not for editing filmed talks or piece-to-camera footage (this builds the picture from evidence, not from a camera).
 ---
 
 # Evidence explainer (voice note → 1-minute vertical video with receipts)
@@ -44,7 +44,7 @@ node $SK/scripts/shoot.mjs shoot_jobs.json shots && cp shots/*.png remotion/publ
 python3 $SK/scripts/logo_tools.py sync                      # after fetching logos
 # write remotion/src/video.json, then:
 python3 $SK/scripts/sfx_mix.py path/to/music.mp3          # or `none`
-(cd remotion && npx tsc -p . && node stills.mjs 45,300,...) && python3 $SK/scripts/sheet.py stills --zones
+(cd remotion && npx tsc -p . && node stills.mjs 0,45,300,...) && python3 $SK/scripts/sheet.py stills --zones   # frame 0 = the resting frame, always
 (cd remotion && npx remotion render src/index.ts Explainer ../out/<slug>.mp4 --codec=h264 --crf=18 --audio-codec=aac --audio-bitrate=192k)
 zsh $SK/scripts/verify.sh out/<slug>.mp4
 ```
@@ -57,13 +57,14 @@ A full render of 60 s takes ~40 s; stills ~1 s each after the bundle.
 - **Architecture for lay people.** One diagram (You → App → Infrastructure → Card), with logos in the nodes, built up step by step ("STEP 1 · SIGN UP"…), with labelled packets travelling between nodes. A provider's own developer diagram is shown only **zoomed into its plain-English boxes**, never whole.
 - **Ask yourself after writing the script: will this clarify or confuse a lay person who uses the product?** Fix every "confuse" before building (gloss cards, simpler labels, no code styling). Put the check in the script file and in the summary.
 - **Subtitles anchored to the bottom**: the box's bottom edge is fixed 400 px above the frame bottom (just over TikTok's username/caption block), 2-line pages grow upward, padded off the right action rail.
-- **Hook first** (big dot-matrix word + the viewer's question over the first evidence, blurred), **follow CTA last** (logo chain recap, FOLLOW, handle, button, site).
+- **The resting frame is a poster, never a black screen.** Frame 0 is what the feed, the profile grid and a paused player show, so it must be a finished, click-worthy cover at t = 0: nothing fades, scales or dot-reveals in on frame 0. Use `cover` in video.json (headline with one `^^highlighted^^` word, a real visual from the story such as the app screen or the product, a yellow question sticker that opens a loop, a "built by" logo row), held ~2.4 s, then dissolve into the first evidence. Design it in the script stage, check it in stills (frame 0) and in the render (`verify.sh` writes `out/frame0.png` and warns if it looks blank). Asked for explicitly after a video opened on black.
+- **Hook first** (the cover, or at least a big dot-matrix word + the viewer's question over the first evidence, blurred; both are fully drawn at frame 0), **follow CTA last** (logo chain recap, FOLLOW, handle, button, site).
 - Music is a quiet bed (score.py BASE −26 LUFS): a loud dramatic score tested as "way too high and annoying".
 
 ## Checkpoints (stop and ask, with a recommendation)
 1. **Script + lay check** before cutting anything: the beat table (what he says → what's on screen) and the confuse/clarify table.
 2. **Claims you can't verify** (e.g. "app X uses provider Y"): keep them in his words, word the on-screen labels as "e.g." / "one example", and flag them.
-3. **Before rendering**: stills of every new element with `--zones`.
+3. **Before rendering**: stills of every new element with `--zones`, **frame 0 first** (the resting frame / cover).
 4. **Before publishing**: logo licences (CC BY/BY-SA need a credit line), hedged claims ("most likely" stays visible), names Whisper misheard (captions use the right spelling even if he said it oddly). Upload only when asked.
 
 ## Working principles
@@ -74,4 +75,4 @@ A full render of 60 s takes ~40 s; stills ~1 s each after the bundle.
 - **Verify, then report**: durations (video vs audio), −14 LUFS / peak ≤ −1, full transcript of the render, chings ≥ +5 dB over the voice, a contact sheet you looked at. Say what you chose by tag without listening (music).
 
 ## Final summary format
-Deliverable path + length; a contact sheet image; what's on screen, beat by beat (short); the lay-person check verdict; "check before posting" (unverified claims, licences, hedges, misheard names); housekeeping (working dir, disk, re-render cost, which file to edit).
+Deliverable path + length; **the resting frame (`out/frame0.png`) embedded**; a contact sheet image; what's on screen, beat by beat (short); the lay-person check verdict; "check before posting" (unverified claims, licences, hedges, misheard names); housekeeping (working dir, disk, re-render cost, which file to edit).

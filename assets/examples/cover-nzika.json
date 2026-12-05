@@ -1,0 +1,65 @@
+{
+ "_doc": "cover block from the Nzika (Malawi blockchain ID) explainer, 17 Nov 2026; walletui = UNDP sample ID screenshot cropped into logos/",
+ "cover": {
+  "until": 2.45,
+  "kicker": "malawi \u00b7 national digital ID",
+  "lines": [
+   "Malawi just put",
+   "your ID on a",
+   "^^BLOCKCHAIN^^"
+  ],
+  "img": "walletui",
+  "imgW": 470,
+  "tag": "UNDP sample \u00b7 Nzika wallet",
+  "nodes": [
+   "node: ???",
+   "data: where?",
+   "owner: ???"
+  ],
+  "sticker": "\u2026who owns the nodes?",
+  "imgTop": 560,
+  "stickerY": 1250,
+  "nodesTop": 640,
+  "logos": [
+   "nrb",
+   "undp",
+   "unicc"
+  ],
+  "logosLabel": "// built by"
+ },
+ "idcard": {
+  "kicker": "zero-knowledge proof \u00b7 the future",
+  "title": "PROVE 18+, HIDE DOB",
+  "img": "walletui",
+  "w": 520,
+  "top": 330,
+  "blur": [
+   {
+    "at": 70.4,
+    "x": 60,
+    "y": 520,
+    "w": 200,
+    "h": 72
+   }
+  ],
+  "chips": [
+   {
+    "at": 69.8,
+    "text": "I'm over 18 \u2713",
+    "x": 760,
+    "y": 640,
+    "color": "green"
+   },
+   {
+    "at": 72.0,
+    "text": "birthday: hidden",
+    "x": 330,
+    "y": 940,
+    "color": "amber"
+   }
+  ],
+  "note": "// his read: v1 may not do this yet",
+  "noteAt": 64.0,
+  "credit": "sample ID shown by UNDP Malawi"
+ }
+}

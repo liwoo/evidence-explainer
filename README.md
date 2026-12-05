@@ -9,6 +9,7 @@ A [Claude Code](https://claude.com/claude-code) skill (plus the scripts and Remo
 - **An architecture diagram for lay people**, built up step by step (You → App → Infrastructure → Card) with logos in the nodes and labelled packets moving between them. A provider's own developer diagram only appears zoomed into its plain-English boxes.
 - **Plain-English cards** for every jargon word ("stablecoin = a digital dollar, 1 USDC ≈ $1").
 - **A "ka-ching"** on every successful money step (account created, money received, wallet topped up, payment approved).
+- **A resting frame that sells the click**: frame 0 is a finished cover (headline, a real visual, a question sticker), never a black or half-animated frame; `verify.sh` checks it.
 - **A hook first, a follow CTA last**, word-by-word subtitles anchored to the bottom above the platform's UI, and a quiet music bed mixed to −14 LUFS.
 
 ![Contact sheet of the example video](assets/examples/visa-cards/contact-sheet.jpg)
