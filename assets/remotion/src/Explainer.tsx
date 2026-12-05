@@ -22,7 +22,7 @@ type CamK = [number, number, number, number]; // [t, fx, fy, zoom] in source-ima
 type Hl = {i: number; at: number; wide?: [number, number]; block?: boolean};
 type Shot = {kind: 'shot'; from: number; to: number; img: string; domain: string; label: string; cam: CamK[]; hl?: Hl[]; dim?: number; white?: boolean; fitWidth?: number;
   callouts?: {at: number; x: number; y: number; w: number; h: number}[]; note?: {at: number; text: string}};
-type Scene = Shot | {kind: 'arch' | 'card' | 'steps' | 'cta'; from: number; to: number};
+type Scene = Shot | {kind: 'arch' | 'card' | 'steps' | 'cta' | 'idcard'; from: number; to: number};
 type Video = {
   total: number; brand: {handle: string; site: string}; keywords: string[]; subtitles: {bottom: number; fontSize: number; maxChars: number};
   hook?: {until: number; big: string; line: string}; scenes: Scene[];
@@ -37,6 +37,11 @@ type Video = {
   card?: {kicker: string; title: string; top: string; fund: string; fundLogo?: string; network: string; last4: string; chips: {at: number; text: string}[]; pop?: {at: number; logo: string}};
   steps?: {kicker: string; title: string; note?: string; noteAt?: number; rows: {at: number; text: string}[]};
   cta: {chain: string[]; big: string; line: string; button: string};
+  // cover: the landing frame. Fully drawn at frame 0 (no fade/reveal), so the paused/resting frame is never black.
+  cover?: {until: number; kicker: string; lines: string[]; img: string; imgW: number; imgTop: number; sticker: string; stickerY: number; tag?: string; nodes?: string[]; nodesTop?: number; logos?: string[]; logosLabel?: string};
+  // idcard: a phone ID image with timed blur boxes + chips (e.g. zero-knowledge proof: hide the DOB, show 18+)
+  idcard?: {kicker: string; title: string; img: string; w: number; top: number; blur: {at: number; x: number; y: number; w: number; h: number}[];
+    chips: {at: number; text: string; x: number; y: number; color?: string}[]; note?: string; noteAt?: number; credit?: string};
 };
 type Rect = {x: number; y: number; w: number; h: number};
 const SH = SHOTS as unknown as Record<string, {w: number; h: number; targets?: {text: string; rects: Rect[]}[]}>;
@@ -47,7 +52,7 @@ export const CLICKS = [
   ...V.scenes.filter((s) => s.kind === 'shot' && s.from > 0.5).map((s) => s.from),
   ...V.stamps.map((s) => s.at),
   ...V.gloss.filter((g) => g.logo).map((g) => g.at),
-  ...V.extraClicks,
+  ...(V.extraClicks ?? []),
 ];
 
 // ---------- helpers ----------
@@ -88,6 +93,7 @@ const Phone: React.FC = () => (
 // "phone" | "logo:name" | "white:name"
 const Icon: React.FC<{spec: string}> = ({spec}) => {
   if (spec === 'phone') return <Phone />;
+  if (spec.startsWith('glyph:')) return <White><span style={{fontFamily: MONO, fontWeight: 700, fontSize: 64, color: '#111', lineHeight: 1}}>{spec.slice(6)}</span></White>;
   const [kind, name] = spec.split(':');
   if (kind === 'white') return <White><LogoImg name={name} w={(LG[name]?.[0] ?? 1) / (LG[name]?.[1] ?? 1) > 1.6 ? 92 : 76} /></White>;
   return <LogoImg name={name} w={110} style={{borderRadius: 24}} />;
@@ -145,7 +151,7 @@ const ShotView: React.FC<{s: Shot; t: number}> = ({s, t}) => {
   const dimK = s.dim ? interpolate(t, [s.dim - 0.25, s.dim], [1, 0], clamp) : 0;
   const targets = meta.targets ?? [];
   return (
-    <AbsoluteFill style={{opacity: k01(t, s.from, 0.22), background: s.white ? '#fff' : undefined}}>
+    <AbsoluteFill style={{opacity: s.from <= 0.01 ? 1 : k01(t, s.from, 0.22), background: s.white ? '#fff' : undefined}}>
       <Img src={staticFile(`shots/${s.img}.png`)} style={{position: 'absolute', left: ox, top: oy, width: W * sc, height: H * sc, maxWidth: 'none', filter: dimK ? `blur(${8 * dimK}px)` : undefined}} />
       {(s.hl ?? []).map((h, hi) => {
         const tg = targets[h.i];
@@ -179,18 +185,91 @@ const ShotView: React.FC<{s: Shot; t: number}> = ({s, t}) => {
 };
 
 // ---------- hook ----------
+// Frame-0 safe: the hook is fully drawn at t = 0 (no scale-in, no dot reveal, no fade-in), so the resting frame is
+// never a blank screen. Motion comes from a gentle pulse; it fades out at `until`. Prefer `cover` for a designed poster.
 const Hook: React.FC<{t: number}> = ({t}) => {
   const h = V.hook;
-  if (!h || t > h.until) return null;
+  if (!h || V.cover || t > h.until) return null;
   const out = interpolate(t, [h.until - 0.35, h.until - 0.05], [1, 0], clamp);
   return (
     <AbsoluteFill style={{opacity: out, alignItems: 'center', paddingTop: 420}}>
-      <div style={{transform: `scale(${0.8 + 0.2 * pop(t, 0)})`}}>
-        <DotText text={h.big} px={Math.min(19, Math.floor(1000 / (h.big.length * 6)))} color={C.amber} reveal={Math.min(1, t / 0.35)} />
+      <div style={{transform: `scale(${1 + 0.02 * Math.sin(t * 6)})`}}>
+        <DotText text={h.big} px={Math.min(19, Math.floor(1000 / (h.big.length * 6)))} color={C.amber} reveal={1} />
       </div>
-      <div style={{marginTop: 56, width: 940, textAlign: 'center', fontFamily: MONO, fontWeight: 700, fontSize: 76, lineHeight: 1.16, color: C.heading, opacity: k01(t, 0.35, 0.3)}}>
+      <div style={{marginTop: 56, width: 940, textAlign: 'center', fontFamily: MONO, fontWeight: 700, fontSize: 76, lineHeight: 1.16, color: C.heading}}>
         <Rich text={h.line} />
       </div>
+    </AbsoluteFill>
+  );
+};
+
+// ---------- cover (landing frame: complete at t = 0) ----------
+const Cover: React.FC<{t: number}> = ({t}) => {
+  const c = V.cover;
+  if (!c || t > c.until) return null;
+  const out = interpolate(t, [c.until - 0.4, c.until], [1, 0], clamp);
+  const zoomOut = interpolate(t, [c.until - 0.4, c.until], [1, 1.08], clamp);
+  const [iw, ih] = LG[c.img] ?? [1, 1];
+  const h = (c.imgW * ih) / iw;
+  const float = Math.sin(t * 2.2) * 6;
+  return (
+    <AbsoluteFill style={{...dotGrid(26, 0.07), opacity: out, transform: `scale(${zoomOut})`}}>
+      <AbsoluteFill style={{background: 'radial-gradient(circle at 62% 58%, rgba(34,211,238,0.28), rgba(11,12,14,0) 55%)'}} />
+      <div style={{position: 'absolute', left: 60, top: 150, fontFamily: MONO, fontSize: 34, color: C.amber}}>// {c.kicker}</div>
+      <div style={{position: 'absolute', left: 60, right: 60, top: 205, fontFamily: MONO, fontWeight: 700, fontSize: 92, lineHeight: 1.3, color: C.heading, letterSpacing: -2}}>
+        {c.lines.map((l, i) => <div key={i}><Rich text={l} /></div>)}
+      </div>
+      {(c.nodes ?? []).map((n, i) => (
+        <div key={i} style={{position: 'absolute', left: 60, top: (c.nodesTop ?? 720) + i * 170, width: 330}}>
+          {i > 0 && <div style={{position: 'absolute', left: 60, top: -60, width: 6, height: 60, background: C.line}} />}
+          <div style={{display: 'flex', alignItems: 'center', gap: 16, background: C.panel, border: `3px dashed ${C.yellow}`, borderRadius: 18, padding: '18px 22px', fontFamily: MONO, fontWeight: 700, fontSize: 32, color: C.yellow, transform: `translateY(${Math.sin(t * 3 + i) * 3}px)`}}>
+            <span style={{width: 54, height: 54, borderRadius: 12, border: `4px solid ${C.yellow}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 34}}>?</span>
+            {n}
+          </div>
+        </div>
+      ))}
+      <div style={{position: 'absolute', right: 70, top: c.imgTop + float, width: c.imgW, height: h, transform: 'rotate(-5deg)', borderRadius: 36, overflow: 'hidden', border: `10px solid #1A1D21`, boxShadow: `0 0 0 3px ${C.cyan}, 0 40px 120px rgba(34,211,238,0.35)`}}>
+        <Img src={staticFile(`logos/${c.img}.png`)} style={{width: c.imgW, height: h, display: 'block'}} />
+      </div>
+      {c.tag && <div style={{position: 'absolute', right: 90, top: c.imgTop - 70, fontFamily: MONO, fontSize: 24, color: C.muted, transform: 'rotate(-5deg)'}}>{c.tag}</div>}
+      <div style={{position: 'absolute', left: 50, top: c.stickerY, transform: `rotate(-4deg) scale(${1 + 0.025 * Math.sin(t * 6)})`, transformOrigin: '0% 50%', background: C.yellow, color: C.bg, fontFamily: MONO, fontWeight: 700, fontSize: 54, padding: '14px 26px', borderRadius: 12, boxShadow: '0 20px 60px rgba(0,0,0,0.6)'}}>
+        {c.sticker}
+      </div>
+      {c.logos && (
+        <div style={{position: 'absolute', left: 0, right: 0, top: 1580, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 22}}>
+          {c.logosLabel && <span style={{fontFamily: MONO, fontSize: 30, color: C.muted, marginRight: 6}}>{c.logosLabel}</span>}
+          {c.logos.map((l) => {
+            const [lw, lh] = LG[l] ?? [1, 1];
+            return <div key={l} style={{background: '#fff', borderRadius: 16, padding: 12}}><Img src={staticFile(`logos/${l}.png`)} style={{height: 96, width: (96 * lw) / lh, display: 'block'}} /></div>;
+          })}
+        </div>
+      )}
+    </AbsoluteFill>
+  );
+};
+
+// ---------- phone ID with zero-knowledge reveal ----------
+const IdCard: React.FC<{t: number; from: number}> = ({t, from}) => {
+  const c = V.idcard!;
+  const [iw, ih] = LG[c.img] ?? [1, 1];
+  const sc = c.w / iw, h = ih * sc;
+  const k = spring({frame: Math.round((t - from) * FPS), fps: FPS, config: {damping: 14, stiffness: 120}});
+  const left = (1080 - c.w) / 2;
+  return (
+    <AbsoluteFill>
+      <Heading kicker={c.kicker} title={c.title} t={t} from={from} />
+      <div style={{position: 'absolute', left, top: c.top, width: c.w, height: h, borderRadius: 30, overflow: 'hidden', border: '8px solid #1A1D21', boxShadow: `0 0 0 3px ${C.cyan}, 0 30px 100px rgba(34,211,238,0.25)`, transform: `scale(${0.85 + 0.15 * k})`, opacity: k}}>
+        <Img src={staticFile(`logos/${c.img}.png`)} style={{width: c.w, height: h, display: 'block'}} />
+        {c.blur.map((b, i) => {
+          const kb = k01(t, b.at, 0.35);
+          return kb > 0 ? <div key={i} style={{position: 'absolute', left: b.x * sc, top: b.y * sc, width: b.w * sc, height: b.h * sc, backdropFilter: `blur(${14 * kb}px)`, background: `rgba(26,29,33,${0.55 * kb})`, borderRadius: 10, border: `3px dashed rgba(216,145,33,${kb})`}} /> : null;
+        })}
+      </div>
+      {c.credit && <div style={{position: 'absolute', left, top: c.top + h + 14, fontFamily: MONO, fontSize: 22, color: C.muted, opacity: k}}>{c.credit}</div>}
+      {c.chips.map((ch, i) => t >= ch.at && (
+        <div key={i} style={{position: 'absolute', left: ch.x, top: ch.y, transform: `translate(-50%,-50%) rotate(-3deg) scale(${pop(t, ch.at)})`, fontFamily: MONO, fontWeight: 700, fontSize: 44, color: C.bg, background: COLORS[ch.color ?? 'cyan'] ?? ch.color, padding: '14px 28px', borderRadius: 40, whiteSpace: 'nowrap', boxShadow: '0 20px 60px rgba(0,0,0,0.6)'}}>{ch.text}</div>
+      ))}
+      {c.note && <div style={{position: 'absolute', left: 60, right: 60, top: c.top - 52, fontFamily: MONO, fontSize: 30, color: C.amber, opacity: k01(t, c.noteAt ?? from + 1)}}>{c.note}</div>}
     </AbsoluteFill>
   );
 };
@@ -453,9 +532,11 @@ export const Explainer: React.FC = () => {
         if (s.kind === 'arch') return <Arch key={i} t={t} from={s.from} />;
         if (s.kind === 'card') return <Card key={i} t={t} from={s.from} />;
         if (s.kind === 'steps') return <Steps key={i} t={t} from={s.from} />;
+        if (s.kind === 'idcard') return <IdCard key={i} t={t} from={s.from} />;
         return <Cta key={i} t={t} from={s.from} />;
       })}
       <Hook t={t} />
+      <Cover t={t} />
       <Stamps t={t} />
       <Glosses t={t} />
       <Chings t={t} />

@@ -1,4 +1,5 @@
 {
+ "skin": "devmode",
  "_doc": "One file per video. Times are seconds on the voice timeline (public/audio/mix.wav). Text fields accept **cyan**, ==amber==, ++green++, ^^yellow^^ and a literal \\n for a line break.",
  "total": 60.4,
  "brand": {

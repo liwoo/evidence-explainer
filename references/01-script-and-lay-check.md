@@ -28,6 +28,14 @@ Evidence patterns that worked:
 - Local payment rail → the aggregator's docs row for the country (provider codes + currency) + the mobile-money logos.
 - "Visa-backed cards" → Visa's press release paragraph, Visa logo.
 
+## Plan the resting frame (cover) with the script
+Frame 0 is the thumbnail everywhere the video sits unplayed. Write it down with the beats:
+- **Headline** (≤ 4 short lines, one `^^highlighted^^` word): the surprising fact in plain words ("Malawi just put your ID on a ^^BLOCKCHAIN^^").
+- **One real visual** from the story: the app screen, the product, the official sample (a UNDP sample ID on a tilted phone worked); not a logo wall.
+- **A question sticker** that opens a loop the video closes ("…who owns the nodes?").
+- Optional: 2-3 dashed "???" chips (the unknowns), a "built by" logo row at y ≈ 1580.
+It must read with the sound off and before anything moves.
+
 ## The lay-person check (do it every time, write it down)
 Ask: **"Will this clarify or confuse a lay person who uses <the app>?"** Go row by row; for each risk write the fix. Common ones:
 

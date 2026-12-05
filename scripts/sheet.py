@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Contact sheets (run from W).
-  sheet.py stills [--zones]        -> preview/sheet.jpg from preview/f*.png (remotion/stills.mjs output), labelled with time;
+  sheet.py stills [--zones] [--comp PartN] -> preview/sheet.jpg (or preview/sheet-PartN.jpg) from remotion/stills.mjs output, labelled with time;
                                       --zones tints TikTok's UI zones red (top tabs, right action rail, bottom caption block)
   sheet.py video FILE.mp4 t1 t2 ... -> out/contact-sheet.jpg sampled from the rendered file"""
 import glob, subprocess, sys, os
@@ -20,10 +20,11 @@ def grid(ims, labels, out, cols=7, w=300):
     os.makedirs(os.path.dirname(out), exist_ok=True); S.save(out, quality=85); print(out)
 
 if sys.argv[1] == 'stills':
-    fs = sorted(glob.glob('preview/f[0-9]*.png'))
+    comp = sys.argv[sys.argv.index('--comp') + 1] if '--comp' in sys.argv else ''
+    fs = sorted(glob.glob(f'preview/{comp + "-" if comp else ""}f[0-9]*.png'))
     ims = [Image.open(f).convert('RGB') for f in fs]
     if '--zones' in sys.argv: ims = [zones(im) for im in ims]
-    grid(ims, [f"{int(os.path.basename(f)[1:5]) / 30:.1f}s" for f in fs], 'preview/sheet.jpg')
+    grid(ims, [f"{int(os.path.basename(f).split('f')[-1][:4]) / 30:.1f}s" for f in fs], f'preview/sheet{"-" + comp if comp else ""}.jpg')
 else:
     f, ts = sys.argv[2], sys.argv[3:]; ims = []
     for i, t in enumerate(ts):

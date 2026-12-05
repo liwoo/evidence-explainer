@@ -13,6 +13,9 @@ WebSearch the claims (standard mode, several in parallel): the acquisition (news
 - Cookie banners: buttons matching reject all / agree & proceed / accept all / consent are clicked in every frame (twice); `"js"` runs extra code (e.g. hide fixed bottom widgets: "Ask a question…" bars); `"css"` injects styles.
 - Collapsed content: `"click": "Malawi"` (accordion title) or `"openDetails": true`.
 - `node $SK/scripts/shoot.mjs shoot_jobs.json shots [id]` (re-shoot one id). Then contact-sheet the PNGs with the rects drawn and LOOK: banners, ads, wrong scroll, missing target.
+- Sites that block curl/WebFetch (undp.org returns 403 / Akamai) usually load fine in shoot.mjs (real Chrome): use it to read the exact sentences too.
+- Ads and house ads ("ADVERTISE HERE") that survive the `css` hiding: paint them out of the PNG with PIL (fill with the page background); never alter the article text.
+- Thin wide wordmarks (e.g. a 1800×104 logo) are illegible as stamps: skip the stamp or use the symbol.
 - Copy: `cp shots/*.png remotion/public/shots/ && cp shots/shots.json remotion/src/shots.json`.
 
 ## Diagrams from docs
